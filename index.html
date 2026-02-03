@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Please Forgive Me 💙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #dbeafe, #fce7f3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 26px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+      animation: slideUp 0.8s ease;
+      position: relative;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      width: 220px;
+      max-width: 100%;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    p {
+      color: #334155;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      min-width: 130px;
+    }
+
+    #yesBtn {
+      background: #60a5fa;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: #c7d2fe;
+      color: #1e293b;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    .final {
+      box-shadow: 0 0 35px rgba(96,165,250,0.7);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <img id="gif" src="https://media.tenor.com/4rJ2z8s1vZgAAAAi/bubu-dudu-sorry.gif">
+
+  <h1 id="title">Please forgive me 🫂</h1>
+
+  <p id="text">
+    I know I hurt you…<br>
+    And I know “sorry” alone is not enough.<br>
+    But my heart feels heavy without your smile 💔
+  </p>
+
+  <div class="buttons">
+    <button id="yesBtn">I forgive you 🤍</button>
+    <button id="noBtn">Still upset 😔</button>
+  </div>
+</div>
+
+<script>
+  // floating hearts
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💙";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 400);
+
+  const steps = [
+    {
+      gif: "https://media.tenor.com/4rJ2z8s1vZgAAAAi/bubu-dudu-sorry.gif",
+      title: "I really messed up…",
+      text: "I wasn’t thinking clearly, and I hurt the one person I care about the most 😞"
+    },
+    {
+      gif: "https://media.tenor.com/bCfpwMjfAi0AAAAi/bubu-dudu-cry.gif",
+      title: "I miss you",
+      text: "Every silence hurts. Every moment without you feels empty 🥺"
+    },
+    {
+      gif: "https://media.tenor.com/7s3Jz7KcXHIAAAAi/bubu-dudu-hug.gif",
+      title: "You matter to me",
+      text: "Your feelings are important. I never want to be the reason for your tears 💙"
+    },
+    {
+      gif: "https://media.tenor.com/y2JXQz7ZxV8AAAAi/bubu-dudu-love.gif",
+      title: "I promise",
+      text: "I’ll listen better, care deeper, and love you the way you deserve 🤞"
+    }
+  ];
+
+  let step = 0;
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const gif = document.getElementById("gif");
+  const title = document.getElementById("title");
+  const text = document.getElementById("text");
+  const card = document.getElementById("card");
+
+  noBtn.addEventListener("click", () => {
+    if (step < steps.length) {
+      gif.src = steps[step].gif;
+      title.innerText = steps[step].title;
+      text.innerHTML = steps[step].text;
+      step++;
+      noBtn.style.transform = `translateX(${Math.random()*40 - 20}px)`;
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    gif.src = "https://media.tenor.com/6x7z8gkF4XcAAAAi/bubu-dudu-kiss.gif";
+    title.innerText = "Thank you for forgiving me 💙";
+    text.innerHTML = `
+      I’ll never take your heart for granted again.<br>
+      Thank you for giving me another chance 🫶
+    `;
+    noBtn.classList.add("hidden");
+    yesBtn.innerText = "Always 🤍";
+    card.classList.add("final");
+  });
+</script>
+
+</body>
+</html>
